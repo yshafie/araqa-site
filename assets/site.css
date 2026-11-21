@@ -433,3 +433,40 @@ html[lang="ar"] .hero-copy>*{max-width:600px}
  .globe{display:none}
  .globe-still{display:block;position:absolute;width:min(46vw,760px);height:auto;inset-inline-end:3vw;top:50%;transform:translateY(-50%);z-index:1}
 }
+/* ===== v6: GPU satellite globe, phone-first hero ===== */
+.hero .globe,.hero .globe-ov{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:1;pointer-events:none;cursor:default}
+.hero .globe-ov{z-index:2}
+.hero.has-gl .globe-still{display:none!important}
+.hero.no-gl .globe,.hero.no-gl .globe-ov{display:none}
+.hero .globe{opacity:0;transition:opacity 1.2s var(--ease)}
+.hero.has-gl .globe{opacity:1}
+.lg-sea{border-color:#5ec8ff!important;border-top-style:solid!important}
+.lg-air{border-color:#ffc964!important;border-top-style:dashed!important}
+.lg-rail{border-color:#6ee7d2!important;border-top-style:dashed!important}
+.lg-land{border-color:rgba(255,255,255,.7)!important;border-top-style:dotted!important}
+@media (max-width:900px){
+ .hero{display:block;min-height:100svh;padding:96px 0 calc(min(112vw,820px) + 56px)}
+ .hero h1{font-size:clamp(34px,9.4vw,46px)}
+ html[lang="ar"] .hero h1{font-size:clamp(32px,8.8vw,44px)}
+ .hero .sub{font-size:16px;margin-top:16px}
+ .hero .ctas{margin-top:24px;gap:14px 22px}
+ .legend-map{position:absolute;bottom:18px;inset-inline:0;justify-content:center;margin:0;font-size:12.5px;gap:8px 18px;z-index:3}
+ .hero.no-gl .globe-still{display:block;position:absolute;left:50%;bottom:52px;width:min(108vw,760px);height:auto;transform:translateX(-50%);margin:0}
+}
+@media (max-width:700px){
+ .freight{height:170vh}
+ .f-scene .ship{transform:translateX(calc(min(1,var(--fp,0)*1.25)*320px + 90px)) scale(1)}
+ .f-scene .port{transform:translateX(-430px)}
+ .f-copy{padding-top:96px}
+ .f-stats{bottom:22px;gap:8px}.f-stats span{font-size:12.5px;padding:7px 12px}
+}
+.sky{height:100lvh}
+.sky2{animation:twinkle 4.5s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.25}50%{opacity:1}100%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.sky2{animation:none;opacity:.7}}
+html{background:#06121f linear-gradient(180deg,#06121f 0%,#071a2c 40%,#06121f 100%) fixed}
+body{background:transparent!important}
+.freight{background:transparent!important}
+.f-sky{background:linear-gradient(to bottom,rgba(10,31,53,0) 0%,rgba(23,60,92,.55) 38%,#c7714a calc(62% + var(--fp,0)*6%),#f4b43f 70%,#0a2a45 70.2%,#06182a 100%)}
+@media (min-width:901px){.hero.no-gl .globe-still{display:block;position:absolute;width:min(44vw,700px);height:auto;inset-inline-end:4vw;top:50%;transform:translateY(-50%);z-index:1;margin:0}}
+.globe-still{-webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,#000 86%,transparent 99%);mask-image:radial-gradient(circle closest-side at 50% 50%,#000 86%,transparent 99%)}
