@@ -421,3 +421,15 @@ html[lang="ar"] .hero .sub{max-width:38ch}
 .hero>.wrap{width:100%}
 .hero-copy>*{max-width:560px}
 html[lang="ar"] .hero-copy>*{max-width:600px}
+
+/* ===== v5: lighter globe ===== */
+.globe{cursor:default}
+.globe-still{display:none}
+@media (max-width:900px){
+ .globe{display:none}
+ .globe-still{display:block;width:min(100%,560px);height:auto;margin:18px auto 0;position:relative;z-index:1}
+}
+@media (prefers-reduced-motion:reduce) and (min-width:901px){
+ .globe{display:none}
+ .globe-still{display:block;position:absolute;width:min(46vw,760px);height:auto;inset-inline-end:3vw;top:50%;transform:translateY(-50%);z-index:1}
+}
