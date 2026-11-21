@@ -470,3 +470,13 @@ body{background:transparent!important}
 .f-sky{background:linear-gradient(to bottom,rgba(10,31,53,0) 0%,rgba(23,60,92,.55) 38%,#c7714a calc(62% + var(--fp,0)*6%),#f4b43f 70%,#0a2a45 70.2%,#06182a 100%)}
 @media (min-width:901px){.hero.no-gl .globe-still{display:block;position:absolute;width:min(44vw,700px);height:auto;inset-inline-end:4vw;top:50%;transform:translateY(-50%);z-index:1;margin:0}}
 .globe-still{-webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,#000 86%,transparent 99%);mask-image:radial-gradient(circle closest-side at 50% 50%,#000 86%,transparent 99%)}
+/* ===== v7: one continuous sky, phone globe that fits, solid route legend ===== */
+.hero,html[dir="rtl"] .hero{background:none!important}
+.f-sky,.f-scene{-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent);mask-image:linear-gradient(to bottom,#000 86%,transparent)}
+.hero .globe-cpu{inset:auto;width:auto;height:auto}
+.legend-map b{border-top-style:solid!important;border-top-width:2px!important}
+.lg-land{border-color:rgba(235,242,255,.75)!important}
+@media (max-width:900px){
+ .hero{padding-bottom:calc(min(89vw,690px) + 92px)}
+ .hero.no-gl .globe-still{width:min(96vw,700px);bottom:58px}
+}
