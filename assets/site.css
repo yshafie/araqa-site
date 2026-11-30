@@ -568,3 +568,10 @@ html[dir="ltr"] .hero::before{background:linear-gradient(to bottom,rgba(6,18,31,
  .hero .ctas .ghost{margin-inline:0;align-self:center;padding:6px 0}
  .hero .kicker{margin-top:4px}
 }
+/* v10: wide screens use more of the width; the globe flows on into the next section */
+@media (min-width:1500px){:root{--wrap:min(1600px,86vw)}}
+@media (min-width:901px){
+ .hero{overflow:visible;z-index:0}
+ .hero .globe,.hero .globe-ov{bottom:auto;height:calc(100% + 75vh);-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 85vh),rgba(0,0,0,.55) calc(100% - 45vh),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 85vh),rgba(0,0,0,.55) calc(100% - 45vh),transparent 100%)}
+ main>section:not(.hero){position:relative;z-index:1}
+}
