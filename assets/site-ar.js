@@ -180,19 +180,20 @@ function overlay(t){cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);if(pi
  var la=Math.max(0,Math.min(1,(pt-1.5)/.8));
  if(la>=1&&pt>4.5){labC=document.createElement('canvas');labC.width=ov.width;labC.height=ov.height;var keep=cx;cx=labC.getContext('2d');cx.setTransform(DPR,0,0,DPR,0,0);labels(tips,P,1);cx=keep;labC.ok=true;cx.setTransform(1,0,0,1,0,0);cx.drawImage(labC,0,0);return}
  labels(tips,P,la)}
+function keepOut(){var hb=hero.getBoundingClientRect(),K=[{x:0,y:0,w:W,h:70}];
+ hero.querySelectorAll('.hero-copy>*,.legend-map').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height)K.push({x:r.left-hb.left-14,y:r.top-hb.top-10,w:r.width+28,h:r.height+20})});return K}
+function hit(a,L){for(var i=0;i<L.length;i++){var b=L[i];if(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y)return true}return a.x<4||a.y<4||a.x+a.w>W-4||a.y+a.h>H-4}
 function labels(tips,P,la){
- var fs=phone?11.5:Math.round(Math.max(12,Math.min(14,R/42)));cx.font='500 '+fs+'px "Readex",system-ui,sans-serif';
- var L=phone?Math.max(30,R*.09):Math.max(34,R*.062),lab=phone?LAB.phone:LAB.desk;
- Object.keys(lab).forEach(function(id,n){var tp=tips[id];if(!tp)return;var al=Math.max(0,Math.min(1,la*1.6-n*.1));if(al<=.01)return;var o=lab[id],ex=tp.x+o[0]*L,ey=tp.y+o[1]*L;
-  cx.strokeStyle='rgba(255,255,255,'+(.35*al)+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(tp.x,tp.y);cx.lineTo(ex,ey);cx.stroke();
-  pill(ex,ey,NAME[id],fs,al,P[id].k==='g'?TEAL:GOLD)});
- /* Riyadh: one glass card listing the projects around the capital */
+ var fs=phone?11.5:Math.round(Math.max(12,Math.min(14,R/42)));
+ var L=phone?Math.max(30,R*.09):Math.max(34,R*.062),lab=phone?LAB.phone:LAB.desk,used=keepOut();
+ /* Riyadh card first: try below, then the other sides, and keep it clear of the copy */
  var rq=tips.ruh;if(rq){var al=Math.max(0,Math.min(1,la*1.6-.5));if(al>.01){var list=phone?RIY.slice(0,3):RIY,lh=fs*1.75,pd=fs*.9,tw=0;
   cx.font='600 '+(fs+1)+'px "Readex",system-ui,sans-serif';var head=NAME.ruh;tw=cx.measureText(head).width;cx.font='400 '+fs+'px "Readex",system-ui,sans-serif';
   list.forEach(function(id){tw=Math.max(tw,cx.measureText(NAME[id]).width+fs*1.1)});
-  var bw=tw+pd*2,bh=pd*1.6+lh*(list.length+1);
-  var bx=phone?rq.x-bw*.35:rq.x-bw*.2,by=rq.y+L*(phone?.75:.9);bx=Math.max(8,Math.min(W-8-bw,bx));
-  cx.strokeStyle='rgba(255,255,255,'+(.4*al)+')';cx.beginPath();cx.moveTo(rq.x,rq.y);cx.lineTo(rq.x,by);cx.stroke();
+  var bw=tw+pd*2,bh=pd*1.6+lh*(list.length+1),C=[[-.2,1],[-.6,1],[-.85,1],[.1,1],[-1.05,-.4],[.12,-.4]],box=null;
+  for(var c=0;c<C.length&&!box;c++){var bx=rq.x+C[c][0]*bw,by=C[c][1]>0?rq.y+L*.8:rq.y-L*.8-bh;if(C[c][1]<0){by=rq.y-bh*.5;bx=C[c][0]<0?rq.x-L*.8-bw:rq.x+L*.8}var r={x:bx,y:by,w:bw,h:bh};if(!hit(r,used))box=r}
+  if(box){var bx=box.x,by=box.y;used.push({x:bx-6,y:by-6,w:bw+12,h:bh+12});
+  cx.strokeStyle='rgba(255,255,255,'+(.4*al)+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(rq.x,rq.y);cx.lineTo(Math.max(bx+10,Math.min(bx+bw-10,rq.x)),by>rq.y?by:Math.min(by+bh,Math.max(by,rq.y)));cx.stroke();
   cx.save();cx.globalAlpha=al;cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=24;cx.shadowOffsetY=8;
   var g=cx.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'rgba(28,46,68,.86)');g.addColorStop(1,'rgba(7,18,31,.9)');cx.fillStyle=g;cx.beginPath();if(cx.roundRect)cx.roundRect(bx,by,bw,bh,14);else cx.rect(bx,by,bw,bh);cx.fill();
   cx.shadowColor='transparent';cx.strokeStyle='rgba(255,255,255,.16)';cx.lineWidth=1;cx.stroke();
@@ -201,6 +202,14 @@ function labels(tips,P,la){
   cx.font='400 '+fs+'px "Readex",system-ui,sans-serif';list.forEach(function(id,n){var yy=by+pd*.8+lh*(n+1.5),dx=AR?ax-fs*.3:ax+fs*.3;
    cx.fillStyle='rgb('+TEAL+')';cx.beginPath();cx.arc(dx,yy,fs*.24,0,TAU);cx.fill();cx.fillStyle='rgba(255,255,255,.92)';cx.fillText(NAME[id],AR?ax-fs*1.1:ax+fs*1.1,yy+.5)});
   cx.restore()}}}
+ /* name tags: try the preferred spot, then further out, then mirrored; skip a tag rather than overlap */
+ cx.font='500 '+fs+'px "Readex",system-ui,sans-serif';
+ Object.keys(lab).forEach(function(id,n){var tp=tips[id];if(!tp)return;var al=Math.max(0,Math.min(1,la*1.6-n*.1));if(al<=.01)return;var o=lab[id],tw=cx.measureText(NAME[id]).width,bw=tw+fs*1.5+fs*.9,bh=fs*2,pos=null;
+  var tries=[[o[0],o[1]],[o[0]*1.5,o[1]*1.5],[o[0],o[1]*2],[-o[0],o[1]],[o[0]*2,o[1]],[o[0],-o[1]]];
+  for(var k=0;k<tries.length&&!pos;k++){var ex=tp.x+tries[k][0]*L,ey=tp.y+tries[k][1]*L,r={x:ex-bw/2,y:ey-bh/2,w:bw,h:bh};if(!hit(r,used))pos=[ex,ey,r]}
+  if(!pos)return;used.push({x:pos[2].x-4,y:pos[2].y-4,w:bw+8,h:bh+8});
+  cx.strokeStyle='rgba(255,255,255,'+(.35*al)+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(tp.x,tp.y);cx.lineTo(pos[0],pos[1]);cx.stroke();
+  pill(pos[0],pos[1],NAME[id],fs,al,P[id].k==='g'?TEAL:GOLD)})}
 
 /* ---------- loop: the globe is still; it is drawn only when something changes, the pins animate on the 2D layer ---------- */
 var fc=0,zoomed=false,t0=performance.now(),last=t0,ready=0,want=0,running=false,vis=true,detOn=0,detWant=0,glKey='',fN=0,fS=0,nextAt=0,i0=0;
