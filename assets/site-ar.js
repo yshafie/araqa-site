@@ -105,12 +105,12 @@ if(MODE==='cpu'){gl=null;var nc=document.createElement('canvas');nc.className='g
 hero.classList.add('has-gl');hero.dataset.mode=MODE;
 
 /* ---------- layout ---------- */
-var RB=0,CXB=0,CYB=0,W=0,H=0,DPR=1,DPR0=0,CX=0,CY=0,R=0,phone=false;
-function size(){var b=hero.getBoundingClientRect();W=Math.round(b.width);H=Math.round(b.height);phone=W<=900;
+var RB=0,CXB=0,CYB=0,W=0,H=0,HH=0,DPR=1,DPR0=0,CX=0,CY=0,R=0,phone=false;
+function size(){var b=hero.getBoundingClientRect();W=Math.round(b.width);HH=Math.round(b.height);H=Math.round(cv.getBoundingClientRect().height)||HH;phone=W<=900;
  DPR=DPR0||Math.min(window.devicePixelRatio||1,2);
  if(STILL){R=Math.min(W,H)*.42;CX=W/2;CY=H/2}
  else if(phone){var c=hero.querySelector('.hero-copy').getBoundingClientRect(),gh=c.top-b.top;R=Math.min(W*1.6,720);CX=W/2+(rtl?1:-1)*W*.03;CY=gh*.54+6}
- else{R=Math.min(H*.88,W*.52);CX=rtl?W*.3:W*.7;CY=H*.55}
+ else{R=Math.min(HH*.88,W*.52);CX=rtl?W*.3:W*.7;CY=HH*.55}
  glKey='';labC=null;RB=R;CXB=CX;CYB=CY;ov.width=Math.round(W*DPR);ov.height=Math.round(H*DPR);
  if(MODE==='gl'){cv.width=ov.width;cv.height=ov.height;gl.viewport(0,0,cv.width,cv.height)}
  else cpuLayout()}
