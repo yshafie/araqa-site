@@ -586,3 +586,15 @@ html[dir="ltr"] .hero::before{background:linear-gradient(to bottom,rgba(6,18,31,
  html[dir="ltr"] .hero::after{background:linear-gradient(to bottom,rgba(6,18,31,.78) 0,rgba(6,18,31,0) 150px),linear-gradient(to right,rgba(6,18,31,.9) 0%,rgba(6,18,31,.72) 30%,rgba(6,18,31,0) 58%)}
  .hero.zoomed::after{opacity:1}
 }
+/* v12: fluid layout on wide screens: content runs edge to edge with 5.5vw side padding, type scales up with it */
+@media (min-width:1500px){
+ :root{--wrap:100%;--pad:5.5vw}
+ .hero h1{font-size:clamp(40px,4.4vw,108px)}
+ html[lang="ar"] .hero h1{font-size:clamp(36px,4.1vw,100px)}
+ .hero .sub{font-size:clamp(19px,1.15vw,26px)}
+ html[lang="ar"] .hero .sub{max-width:40ch}
+ .hero .kicker{font-size:clamp(14px,.8vw,18px)}
+ .h2{font-size:clamp(44px,3.6vw,88px)}
+ .lede{font-size:clamp(19px,1.1vw,24px)}
+}
+@media (min-width:1500px){html[lang="ar"] .h2{font-size:clamp(40px,3.3vw,80px)}}
